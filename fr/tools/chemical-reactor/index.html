@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulation de réacteurs chimiques : CSTR, PFR et batch | ChemEng Suite</title>
+<meta name="description" content="Étudier la cinétique chimique, la stœchiométrie et les bilans de matière et d’énergie des réacteurs.">
+<link rel="canonical" href="https://chem-eng-developer.github.io/fr/tools/chemical-reactor/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ChemEng Suite">
+<meta property="og:title" content="Simulation de réacteurs chimiques : CSTR, PFR et batch | ChemEng Suite"><meta property="og:description" content="Étudier la cinétique chimique, la stœchiométrie et les bilans de matière et d’énergie des réacteurs."><meta property="og:url" content="https://chem-eng-developer.github.io/fr/tools/chemical-reactor/">
+<!-- multilingual alternates -->
+<link rel="alternate" hreflang="en" href="https://chem-eng-developer.github.io/tools/chemical-reactor/">
+<link rel="alternate" hreflang="de" href="https://chem-eng-developer.github.io/de/tools/chemical-reactor/">
+<link rel="alternate" hreflang="fr" href="https://chem-eng-developer.github.io/fr/tools/chemical-reactor/">
+<link rel="alternate" hreflang="es" href="https://chem-eng-developer.github.io/es/tools/chemical-reactor/">
+<link rel="alternate" hreflang="pt" href="https://chem-eng-developer.github.io/pt/tools/chemical-reactor/">
+<link rel="alternate" hreflang="it" href="https://chem-eng-developer.github.io/it/tools/chemical-reactor/">
+<link rel="alternate" hreflang="zh-Hans" href="https://chem-eng-developer.github.io/zh/tools/chemical-reactor/">
+<link rel="alternate" hreflang="ja" href="https://chem-eng-developer.github.io/ja/tools/chemical-reactor/">
+<link rel="alternate" hreflang="ko" href="https://chem-eng-developer.github.io/ko/tools/chemical-reactor/">
+<link rel="alternate" hreflang="ar" href="https://chem-eng-developer.github.io/ar/tools/chemical-reactor/">
+<link rel="alternate" hreflang="fa" href="https://chem-eng-developer.github.io/fa/tools/chemical-reactor/">
+<link rel="alternate" hreflang="tr" href="https://chem-eng-developer.github.io/tr/tools/chemical-reactor/">
+<link rel="alternate" hreflang="fi" href="https://chem-eng-developer.github.io/fi/tools/chemical-reactor/">
+<link rel="alternate" hreflang="id" href="https://chem-eng-developer.github.io/id/tools/chemical-reactor/">
+<link rel="alternate" hreflang="ru" href="https://chem-eng-developer.github.io/ru/tools/chemical-reactor/">
+<link rel="alternate" hreflang="x-default" href="https://chem-eng-developer.github.io/tools/chemical-reactor/">
+<!-- /multilingual alternates -->
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,sans-serif;color:#183247;background:#f4f7fa}a{color:inherit}header{background:#10283e;color:white}nav,main,.hero,footer>div{max-width:1100px;margin:auto;padding:24px}nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}nav a{text-decoration:none}nav strong{font-size:24px}nav span{color:#5eead4} .hero{padding-top:65px;padding-bottom:75px}h1{font-size:clamp(36px,6vw,64px);line-height:1.08;max-width:800px;margin:16px 0} .hero p{color:#cbd5e1;max-width:650px;font-size:20px}.eyebrow{color:#5eead4;letter-spacing:2px;font-size:13px;font-weight:700}.btn{display:inline-block;background:#087f79;color:white;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:650}.hero .btn{background:#5eead4;color:#10283e}main{padding-top:38px;padding-bottom:50px}h2{font-size:26px;margin:36px 0 15px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.app{background:white;border:1px solid #dce5ec;border-radius:16px;padding:25px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 4px 18px #10283e08}.app-icon{display:block;width:96px;height:96px;object-fit:contain;border-radius:16px}.app h3{font-size:22px;line-height:1.3;margin:16px 0 0}.app p{color:#526678;flex:1}.about{margin-top:48px;border-top:1px solid #cbd5e1}footer{background:#10283e;color:#cbd5e1}a:focus-visible{outline:3px solid #e8a838;outline-offset:4px}@media(max-width:600px){.grid{grid-template-columns:1fr}.hero{padding-top:36px;padding-bottom:45px}}
+.web-btn{margin-top:10px;background:#10283e}</style><style>
+.seo-guide{margin:38px 0;padding-top:8px;max-width:100%;overflow-wrap:break-word}
+.seo-guide .guide-panel{background:white;border:1px solid #dce5ec;border-radius:12px;padding:24px;margin:18px 0;box-shadow:0 4px 18px #10283e08}
+.seo-guide h3{line-height:1.35;margin:0 0 10px;font-size:20px}
+.seo-guide p{margin:8px 0 14px;color:#40586b}
+.seo-guide .guide-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;padding:0;list-style:none}
+.seo-guide .guide-links a{display:block;background:white;border:1px solid #dce5ec;border-radius:8px;padding:12px;color:#075e59}
+@media(max-width:600px){.seo-guide .guide-panel{padding:16px}.seo-guide .guide-links{grid-template-columns:1fr}}
+</style><style id="multilingual-selector-css">
+.language-switch{position:relative;max-width:100%;margin-inline-start:auto}
+.language-switch summary{cursor:pointer;padding:9px 13px;border:1px solid #6f8998;border-radius:8px;font-size:15px;overflow-wrap:anywhere;list-style-position:inside}
+.language-switch summary span{color:#5eead4;font-weight:650}
+.language-switch summary:focus-visible{outline:3px solid #e8a838;outline-offset:3px}
+.language-menu{position:absolute;inset-inline-end:0;top:calc(100% + 6px);width:min(420px,calc(100vw - 48px));padding:10px;background:white;border:1px solid #dce5ec;border-radius:12px;box-shadow:0 12px 32px #10283e35;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;z-index:20;color:#183247}
+.language-menu a{padding:9px 8px;border-radius:6px;overflow-wrap:anywhere;font-size:14px}
+.language-menu a:hover,.language-menu a[aria-current="page"]{background:#e5f6f3;color:#075e59}
+.language-menu a[aria-current="page"]{font-weight:700}
+@media(max-width:600px){.language-switch{margin-inline-start:0;flex-basis:100%}.language-menu{position:static;width:100%;margin-top:6px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><style>
+body{overflow-wrap:break-word}
+.hero h1{font-size:clamp(34px,5.1vw,58px)}
+.local-name{font-weight:700;color:#5eead4}
+.local-card-title{font-size:18px;margin:12px 0 0;color:#526678}
+.local-panel{background:white;border:1px solid #dce5ec;border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 4px 18px #10283e08}
+.local-panel h2{margin-top:0}
+.local-panel ul{padding-inline-start:24px;margin-bottom:0}
+.local-panel li+li{margin-top:8px}
+.local-note{color:#526678;font-size:15px}
+.local-screenshot{margin:0;text-align:center}
+.local-screenshot img{display:block;width:min(100%,340px);height:auto;margin:auto;border:1px solid #dce5ec;border-radius:12px}
+.local-screenshot figcaption{margin-top:10px;color:#526678}
+.local-info{margin-top:12px;color:#075e59;font-weight:650}
+.local-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;padding:0;list-style:none}
+.local-links a{display:block;padding:12px;border:1px solid #dce5ec;background:white;color:#075e59;border-radius:8px}
+.local-hero-content{display:flex;align-items:flex-start;gap:22px}
+.local-hero-content .app-icon{margin-top:18px;flex-shrink:0}
+.local-cta{display:flex;flex-wrap:wrap;gap:12px}
+.local-cta .btn{margin:0}
+.local-cta .outline{background:transparent;color:white;border:1px solid #6f8998}
+@media(max-width:600px){.local-hero-content{display:block}.local-hero-content .app-icon{width:72px;height:72px;margin:0 0 20px}.local-panel{padding:16px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://chem-eng-developer.github.io/fr/tools/chemical-reactor/#webpage","url":"https://chem-eng-developer.github.io/fr/tools/chemical-reactor/","name":"Simulation de réacteurs chimiques : CSTR, PFR et batch | ChemEng Suite","description":"Étudier la cinétique chimique, la stœchiométrie et les bilans de matière et d’énergie des réacteurs.","inLanguage":"fr","isPartOf":{"@type":"WebSite","name":"ChemEng Suite","url":"https://chem-eng-developer.github.io/"},"about":{"@id":"https://chem-eng-developer.github.io/fr/tools/chemical-reactor/#app"}},{"@type":"SoftwareApplication","@id":"https://chem-eng-developer.github.io/fr/tools/chemical-reactor/#app","name":"Chemical Reactor Simulation","description":"Étudier la cinétique chimique, la stœchiométrie et les bilans de matière et d’énergie des réacteurs.","url":"https://chem-eng-developer.github.io/fr/tools/chemical-reactor/","applicationCategory":"EducationalApplication","operatingSystem":"Web, Android","installUrl":"https://play.google.com/store/apps/details?id=fi.chemeng.reactorsim&hl=en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ChemEng Suite","item":"https://chem-eng-developer.github.io/fr/"},{"@type":"ListItem","position":2,"name":"Simulation de réacteurs chimiques : CSTR, PFR et batch","item":"https://chem-eng-developer.github.io/fr/tools/chemical-reactor/"}]}]}</script>
+</head><body><header><nav><a href="../../"><strong><span>◈</span> ChemEng Suite</strong></a><a href="../../#apps">Toutes les applications</a><!-- multilingual selector --><details class="language-switch"><summary>Langue: <span lang="fr">Français</span></summary><div class="language-menu"><a href="../../../tools/chemical-reactor/" lang="en" hreflang="en" dir="auto">English</a><a href="../../../de/tools/chemical-reactor/" lang="de" hreflang="de" dir="auto">Deutsch</a><a href="./" lang="fr" hreflang="fr" dir="auto" aria-current="page">Français</a><a href="../../../es/tools/chemical-reactor/" lang="es" hreflang="es" dir="auto">Español</a><a href="../../../pt/tools/chemical-reactor/" lang="pt" hreflang="pt" dir="auto">Português</a><a href="../../../it/tools/chemical-reactor/" lang="it" hreflang="it" dir="auto">Italiano</a><a href="../../../zh/tools/chemical-reactor/" lang="zh-Hans" hreflang="zh-Hans" dir="auto">简体中文</a><a href="../../../ja/tools/chemical-reactor/" lang="ja" hreflang="ja" dir="auto">日本語</a><a href="../../../ko/tools/chemical-reactor/" lang="ko" hreflang="ko" dir="auto">한국어</a><a href="../../../ar/tools/chemical-reactor/" lang="ar" hreflang="ar" dir="auto">العربية</a><a href="../../../fa/tools/chemical-reactor/" lang="fa" hreflang="fa" dir="auto">فارسی</a><a href="../../../tr/tools/chemical-reactor/" lang="tr" hreflang="tr" dir="auto">Türkçe</a><a href="../../../fi/tools/chemical-reactor/" lang="fi" hreflang="fi" dir="auto">Suomi</a><a href="../../../id/tools/chemical-reactor/" lang="id" hreflang="id" dir="auto">Bahasa Indonesia</a><a href="../../../ru/tools/chemical-reactor/" lang="ru" hreflang="ru" dir="auto">Русский</a></div></details><!-- /multilingual selector --></nav><div class="hero"><div class="local-hero-content"><img class="app-icon" src="https://play-lh.googleusercontent.com/Ww0qqEYoLz5xr-prKQESivXxI6q37mckT3oraxaommcGMQUDKtObxOsSN090pD279M3Rdj9YFVdpbOgmxujagQ=w240-h480" alt="Chemical Reactor Simulation – Icône de l’application" width="96" height="96" decoding="async" referrerpolicy="no-referrer"><div><div class="local-name" lang="en" dir="auto">Chemical Reactor Simulation</div><h1>Simulation de réacteurs chimiques : CSTR, PFR et batch</h1><p>Étudier la cinétique chimique, la stœchiométrie et les bilans de matière et d’énergie des réacteurs.</p><div class="local-cta"><a class="btn" href="https://chemeng-suite.web.app/">Ouvrir les applications web</a><a class="btn outline" href="https://play.google.com/store/apps/details?id=fi.chemeng.reactorsim&amp;hl=en">Voir sur Google Play</a></div></div></div></div></header>
+<main><section class="local-panel"><h2>Fonctionnalités</h2><ul><li>Réacteurs discontinus, semi-continus, parfaitement agités, piston et à membrane</li><li>Réactions homogènes ou catalytiques, lois de vitesse et Arrhenius</li><li>Profils de température, pression, concentration et composition</li></ul></section><section class="local-panel"><h2>Domaines d’utilisation</h2><p>Pour la chimie, la recherche en catalyse et le génie de la réaction. Choisir les paramètres cinétiques et les propriétés adaptés; valider indépendamment les résultats critiques pour la sécurité.</p><p>Engineering Toolkit est gratuit sur le web. Les autres applications web sont accessibles par abonnement.</p><p class="local-note">L’interface peut être en anglais. Les fonctionnalités varient selon la plateforme et la version.</p><a href="../../../tools/chemical-reactor/" hreflang="en">Description détaillée (anglais)</a></section>
+<section class="local-panel"><h2>Aperçu de l’application</h2><figure class="local-screenshot"><a href="../../../assets/screenshots/chemical-reactor/chemical-reactor-model-selection.webp" aria-label="Ouvrir l’aperçu"><img src="../../../assets/screenshots/chemical-reactor/chemical-reactor-model-selection.webp" alt="Simulation de réacteurs chimiques : CSTR, PFR et batch – Aperçu de l’application" width="1080" height="1920" loading="lazy" decoding="async"></a><figcaption>Ouvrir l’aperçu</figcaption></figure></section>
+<section><h2>Autres applications</h2><ul class="local-links"><li><a href="../engineering-toolkit/">Calculatrice scientifique et outils d’ingénierie en ligne</a></li><li><a href="../curve-fitting/">Ajustement de courbes et régression non linéaire en ligne</a></li><li><a href="../vapor-liquid-equilibrium/">Équilibre liquide-vapeur : calcul flash, point de bulle et point de rosée</a></li><li><a href="../vapor-pressure/">Calcul de pression de vapeur et d’enthalpie de vaporisation</a></li><li><a href="../heat-transfer/">Calcul de transfert thermique : conduction et ailettes</a></li><li><a href="../heat-exchanger/">Calcul et dimensionnement d’échangeurs de chaleur</a></li><li><a href="../distillation-column/">Conception et simulation de colonnes de distillation</a></li></ul></section></main><footer><div><a href="../../">Retour à l’accueil</a> · <a href="../../../tools/chemical-reactor/" lang="en" hreflang="en">English</a></div></footer></body></html>

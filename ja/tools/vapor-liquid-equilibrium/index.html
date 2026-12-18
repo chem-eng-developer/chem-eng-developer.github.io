@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>気液平衡・フラッシュ計算 | ChemEng Suite</title>
+<meta name="description" content="気液平衡（VLE）、フラッシュ計算、泡点・露点の温度と圧力、および純物質の飽和状態を計算します。">
+<link rel="canonical" href="https://chem-eng-developer.github.io/ja/tools/vapor-liquid-equilibrium/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ChemEng Suite">
+<meta property="og:title" content="気液平衡・フラッシュ計算 | ChemEng Suite"><meta property="og:description" content="気液平衡（VLE）、フラッシュ計算、泡点・露点の温度と圧力、および純物質の飽和状態を計算します。"><meta property="og:url" content="https://chem-eng-developer.github.io/ja/tools/vapor-liquid-equilibrium/">
+<!-- multilingual alternates -->
+<link rel="alternate" hreflang="en" href="https://chem-eng-developer.github.io/tools/vapor-liquid-equilibrium/">
+<link rel="alternate" hreflang="de" href="https://chem-eng-developer.github.io/de/tools/vapor-liquid-equilibrium/">
+<link rel="alternate" hreflang="fr" href="https://chem-eng-developer.github.io/fr/tools/vapor-liquid-equilibrium/">
+<link rel="alternate" hreflang="es" href="https://chem-eng-developer.github.io/es/tools/vapor-liquid-equilibrium/">
+<link rel="alternate" hreflang="pt" href="https://chem-eng-developer.github.io/pt/tools/vapor-liquid-equilibrium/">
+<link rel="alternate" hreflang="it" href="https://chem-eng-developer.github.io/it/tools/vapor-liquid-equilibrium/">
+<link rel="alternate" hreflang="zh-Hans" href="https://chem-eng-developer.github.io/zh/tools/vapor-liquid-equilibrium/">
+<link rel="alternate" hreflang="ja" href="https://chem-eng-developer.github.io/ja/tools/vapor-liquid-equilibrium/">
+<link rel="alternate" hreflang="ko" href="https://chem-eng-developer.github.io/ko/tools/vapor-liquid-equilibrium/">
+<link rel="alternate" hreflang="ar" href="https://chem-eng-developer.github.io/ar/tools/vapor-liquid-equilibrium/">
+<link rel="alternate" hreflang="fa" href="https://chem-eng-developer.github.io/fa/tools/vapor-liquid-equilibrium/">
+<link rel="alternate" hreflang="tr" href="https://chem-eng-developer.github.io/tr/tools/vapor-liquid-equilibrium/">
+<link rel="alternate" hreflang="fi" href="https://chem-eng-developer.github.io/fi/tools/vapor-liquid-equilibrium/">
+<link rel="alternate" hreflang="id" href="https://chem-eng-developer.github.io/id/tools/vapor-liquid-equilibrium/">
+<link rel="alternate" hreflang="ru" href="https://chem-eng-developer.github.io/ru/tools/vapor-liquid-equilibrium/">
+<link rel="alternate" hreflang="x-default" href="https://chem-eng-developer.github.io/tools/vapor-liquid-equilibrium/">
+<!-- /multilingual alternates -->
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,sans-serif;color:#183247;background:#f4f7fa}a{color:inherit}header{background:#10283e;color:white}nav,main,.hero,footer>div{max-width:1100px;margin:auto;padding:24px}nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}nav a{text-decoration:none}nav strong{font-size:24px}nav span{color:#5eead4} .hero{padding-top:65px;padding-bottom:75px}h1{font-size:clamp(36px,6vw,64px);line-height:1.08;max-width:800px;margin:16px 0} .hero p{color:#cbd5e1;max-width:650px;font-size:20px}.eyebrow{color:#5eead4;letter-spacing:2px;font-size:13px;font-weight:700}.btn{display:inline-block;background:#087f79;color:white;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:650}.hero .btn{background:#5eead4;color:#10283e}main{padding-top:38px;padding-bottom:50px}h2{font-size:26px;margin:36px 0 15px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.app{background:white;border:1px solid #dce5ec;border-radius:16px;padding:25px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 4px 18px #10283e08}.app-icon{display:block;width:96px;height:96px;object-fit:contain;border-radius:16px}.app h3{font-size:22px;line-height:1.3;margin:16px 0 0}.app p{color:#526678;flex:1}.about{margin-top:48px;border-top:1px solid #cbd5e1}footer{background:#10283e;color:#cbd5e1}a:focus-visible{outline:3px solid #e8a838;outline-offset:4px}@media(max-width:600px){.grid{grid-template-columns:1fr}.hero{padding-top:36px;padding-bottom:45px}}
+.web-btn{margin-top:10px;background:#10283e}</style><style>
+.seo-guide{margin:38px 0;padding-top:8px;max-width:100%;overflow-wrap:break-word}
+.seo-guide .guide-panel{background:white;border:1px solid #dce5ec;border-radius:12px;padding:24px;margin:18px 0;box-shadow:0 4px 18px #10283e08}
+.seo-guide h3{line-height:1.35;margin:0 0 10px;font-size:20px}
+.seo-guide p{margin:8px 0 14px;color:#40586b}
+.seo-guide .guide-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;padding:0;list-style:none}
+.seo-guide .guide-links a{display:block;background:white;border:1px solid #dce5ec;border-radius:8px;padding:12px;color:#075e59}
+@media(max-width:600px){.seo-guide .guide-panel{padding:16px}.seo-guide .guide-links{grid-template-columns:1fr}}
+</style><style id="multilingual-selector-css">
+.language-switch{position:relative;max-width:100%;margin-inline-start:auto}
+.language-switch summary{cursor:pointer;padding:9px 13px;border:1px solid #6f8998;border-radius:8px;font-size:15px;overflow-wrap:anywhere;list-style-position:inside}
+.language-switch summary span{color:#5eead4;font-weight:650}
+.language-switch summary:focus-visible{outline:3px solid #e8a838;outline-offset:3px}
+.language-menu{position:absolute;inset-inline-end:0;top:calc(100% + 6px);width:min(420px,calc(100vw - 48px));padding:10px;background:white;border:1px solid #dce5ec;border-radius:12px;box-shadow:0 12px 32px #10283e35;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;z-index:20;color:#183247}
+.language-menu a{padding:9px 8px;border-radius:6px;overflow-wrap:anywhere;font-size:14px}
+.language-menu a:hover,.language-menu a[aria-current="page"]{background:#e5f6f3;color:#075e59}
+.language-menu a[aria-current="page"]{font-weight:700}
+@media(max-width:600px){.language-switch{margin-inline-start:0;flex-basis:100%}.language-menu{position:static;width:100%;margin-top:6px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><style>
+body{overflow-wrap:break-word}
+.hero h1{font-size:clamp(34px,5.1vw,58px)}
+.local-name{font-weight:700;color:#5eead4}
+.local-card-title{font-size:18px;margin:12px 0 0;color:#526678}
+.local-panel{background:white;border:1px solid #dce5ec;border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 4px 18px #10283e08}
+.local-panel h2{margin-top:0}
+.local-panel ul{padding-inline-start:24px;margin-bottom:0}
+.local-panel li+li{margin-top:8px}
+.local-note{color:#526678;font-size:15px}
+.local-screenshot{margin:0;text-align:center}
+.local-screenshot img{display:block;width:min(100%,340px);height:auto;margin:auto;border:1px solid #dce5ec;border-radius:12px}
+.local-screenshot figcaption{margin-top:10px;color:#526678}
+.local-info{margin-top:12px;color:#075e59;font-weight:650}
+.local-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;padding:0;list-style:none}
+.local-links a{display:block;padding:12px;border:1px solid #dce5ec;background:white;color:#075e59;border-radius:8px}
+.local-hero-content{display:flex;align-items:flex-start;gap:22px}
+.local-hero-content .app-icon{margin-top:18px;flex-shrink:0}
+.local-cta{display:flex;flex-wrap:wrap;gap:12px}
+.local-cta .btn{margin:0}
+.local-cta .outline{background:transparent;color:white;border:1px solid #6f8998}
+@media(max-width:600px){.local-hero-content{display:block}.local-hero-content .app-icon{width:72px;height:72px;margin:0 0 20px}.local-panel{padding:16px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://chem-eng-developer.github.io/ja/tools/vapor-liquid-equilibrium/#webpage","url":"https://chem-eng-developer.github.io/ja/tools/vapor-liquid-equilibrium/","name":"気液平衡・フラッシュ計算 | ChemEng Suite","description":"気液平衡（VLE）、フラッシュ計算、泡点・露点の温度と圧力、および純物質の飽和状態を計算します。","inLanguage":"ja","isPartOf":{"@type":"WebSite","name":"ChemEng Suite","url":"https://chem-eng-developer.github.io/"},"about":{"@id":"https://chem-eng-developer.github.io/ja/tools/vapor-liquid-equilibrium/#app"}},{"@type":"SoftwareApplication","@id":"https://chem-eng-developer.github.io/ja/tools/vapor-liquid-equilibrium/#app","name":"Vapor–Liquid Equilibrium","description":"気液平衡（VLE）、フラッシュ計算、泡点・露点の温度と圧力、および純物質の飽和状態を計算します。","url":"https://chem-eng-developer.github.io/ja/tools/vapor-liquid-equilibrium/","applicationCategory":"EducationalApplication","operatingSystem":"Web, Android","installUrl":"https://play.google.com/store/apps/details?id=fi.chemeng.vle&hl=en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ChemEng Suite","item":"https://chem-eng-developer.github.io/ja/"},{"@type":"ListItem","position":2,"name":"気液平衡・フラッシュ計算","item":"https://chem-eng-developer.github.io/ja/tools/vapor-liquid-equilibrium/"}]}]}</script>
+</head><body><header><nav><a href="../../"><strong><span>◈</span> ChemEng Suite</strong></a><a href="../../#apps">すべてのアプリ</a><!-- multilingual selector --><details class="language-switch"><summary>言語: <span lang="ja">日本語</span></summary><div class="language-menu"><a href="../../../tools/vapor-liquid-equilibrium/" lang="en" hreflang="en" dir="auto">English</a><a href="../../../de/tools/vapor-liquid-equilibrium/" lang="de" hreflang="de" dir="auto">Deutsch</a><a href="../../../fr/tools/vapor-liquid-equilibrium/" lang="fr" hreflang="fr" dir="auto">Français</a><a href="../../../es/tools/vapor-liquid-equilibrium/" lang="es" hreflang="es" dir="auto">Español</a><a href="../../../pt/tools/vapor-liquid-equilibrium/" lang="pt" hreflang="pt" dir="auto">Português</a><a href="../../../it/tools/vapor-liquid-equilibrium/" lang="it" hreflang="it" dir="auto">Italiano</a><a href="../../../zh/tools/vapor-liquid-equilibrium/" lang="zh-Hans" hreflang="zh-Hans" dir="auto">简体中文</a><a href="./" lang="ja" hreflang="ja" dir="auto" aria-current="page">日本語</a><a href="../../../ko/tools/vapor-liquid-equilibrium/" lang="ko" hreflang="ko" dir="auto">한국어</a><a href="../../../ar/tools/vapor-liquid-equilibrium/" lang="ar" hreflang="ar" dir="auto">العربية</a><a href="../../../fa/tools/vapor-liquid-equilibrium/" lang="fa" hreflang="fa" dir="auto">فارسی</a><a href="../../../tr/tools/vapor-liquid-equilibrium/" lang="tr" hreflang="tr" dir="auto">Türkçe</a><a href="../../../fi/tools/vapor-liquid-equilibrium/" lang="fi" hreflang="fi" dir="auto">Suomi</a><a href="../../../id/tools/vapor-liquid-equilibrium/" lang="id" hreflang="id" dir="auto">Bahasa Indonesia</a><a href="../../../ru/tools/vapor-liquid-equilibrium/" lang="ru" hreflang="ru" dir="auto">Русский</a></div></details><!-- /multilingual selector --></nav><div class="hero"><div class="local-hero-content"><img class="app-icon" src="https://play-lh.googleusercontent.com/eNbQVpl-CwbC44SU54JE3j7VPjuw6-iewZRea9KEF7BIEhhqoJLLBU9FcTFfgw0-1HaP6KqcZqLFpeWetiUitw=w240-h480" alt="Vapor–Liquid Equilibrium – アプリアイコン" width="96" height="96" decoding="async" referrerpolicy="no-referrer"><div><div class="local-name" lang="en" dir="auto">Vapor–Liquid Equilibrium</div><h1>気液平衡・フラッシュ計算</h1><p>気液平衡（VLE）、フラッシュ計算、泡点・露点の温度と圧力、および純物質の飽和状態を計算します。</p><div class="local-cta"><a class="btn" href="https://chemeng-suite.web.app/">ウェブアプリを開く</a><a class="btn outline" href="https://play.google.com/store/apps/details?id=fi.chemeng.vle&amp;hl=en">Google Play で見る</a></div></div></div></div></header>
+<main><section class="local-panel"><h2>主な機能</h2><ul><li>混合物のフラッシュ、泡点・露点温度および圧力</li><li>Peng–Robinson、SRK 状態方程式、ラウールの法則</li><li>二成分相互作用パラメータと純物質の飽和特性</li></ul></section><section class="local-panel"><h2>活用分野</h2><p>熱力学、物理化学、分離工学、エネルギー工学の学習や流体の相平衡を扱う研究に適しています。</p><p>Engineering Toolkit のウェブ版は無料です。他のウェブアプリはサブスクリプション制です。</p><p class="local-note">アプリの画面は英語の場合があります。機能はプラットフォームやバージョンによって異なることがあります。</p><a href="../../../tools/vapor-liquid-equilibrium/" hreflang="en">詳しい説明（英語）</a></section>
+<section class="local-panel"><h2>アプリ画面</h2><figure class="local-screenshot"><a href="../../../assets/screenshots/vapor-liquid-equilibrium/vle-flash-bubble-dew-menu.webp" aria-label="画像を拡大"><img src="../../../assets/screenshots/vapor-liquid-equilibrium/vle-flash-bubble-dew-menu.webp" alt="気液平衡・フラッシュ計算 – アプリ画面" width="1080" height="1920" loading="lazy" decoding="async"></a><figcaption>画像を拡大</figcaption></figure></section>
+<section><h2>その他のアプリ</h2><ul class="local-links"><li><a href="../engineering-toolkit/">工学計算ツール・科学計算機</a></li><li><a href="../curve-fitting/">曲線近似・回帰分析ソフト</a></li><li><a href="../vapor-pressure/">蒸気圧・飽和物性計算ツール</a></li><li><a href="../heat-transfer/">伝熱・熱伝導計算ソフト</a></li><li><a href="../heat-exchanger/">熱交換器設計・性能計算</a></li><li><a href="../chemical-reactor/">化学反応器シミュレーション・反応速度解析</a></li><li><a href="../distillation-column/">蒸留塔設計・蒸留シミュレーション</a></li></ul></section></main><footer><div><a href="../../">アプリ一覧に戻る</a> · <a href="../../../tools/vapor-liquid-equilibrium/" lang="en" hreflang="en">English</a></div></footer></body></html>

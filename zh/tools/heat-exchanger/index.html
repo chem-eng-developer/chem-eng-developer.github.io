@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hans" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>换热器设计与热工计算 | ChemEng Suite</title>
+<meta name="description" content="用于管壳式和套管式换热器的热工设计与性能计算，分析热负荷、温差和面积等参数。">
+<link rel="canonical" href="https://chem-eng-developer.github.io/zh/tools/heat-exchanger/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ChemEng Suite">
+<meta property="og:title" content="换热器设计与热工计算 | ChemEng Suite"><meta property="og:description" content="用于管壳式和套管式换热器的热工设计与性能计算，分析热负荷、温差和面积等参数。"><meta property="og:url" content="https://chem-eng-developer.github.io/zh/tools/heat-exchanger/">
+<!-- multilingual alternates -->
+<link rel="alternate" hreflang="en" href="https://chem-eng-developer.github.io/tools/heat-exchanger/">
+<link rel="alternate" hreflang="de" href="https://chem-eng-developer.github.io/de/tools/heat-exchanger/">
+<link rel="alternate" hreflang="fr" href="https://chem-eng-developer.github.io/fr/tools/heat-exchanger/">
+<link rel="alternate" hreflang="es" href="https://chem-eng-developer.github.io/es/tools/heat-exchanger/">
+<link rel="alternate" hreflang="pt" href="https://chem-eng-developer.github.io/pt/tools/heat-exchanger/">
+<link rel="alternate" hreflang="it" href="https://chem-eng-developer.github.io/it/tools/heat-exchanger/">
+<link rel="alternate" hreflang="zh-Hans" href="https://chem-eng-developer.github.io/zh/tools/heat-exchanger/">
+<link rel="alternate" hreflang="ja" href="https://chem-eng-developer.github.io/ja/tools/heat-exchanger/">
+<link rel="alternate" hreflang="ko" href="https://chem-eng-developer.github.io/ko/tools/heat-exchanger/">
+<link rel="alternate" hreflang="ar" href="https://chem-eng-developer.github.io/ar/tools/heat-exchanger/">
+<link rel="alternate" hreflang="fa" href="https://chem-eng-developer.github.io/fa/tools/heat-exchanger/">
+<link rel="alternate" hreflang="tr" href="https://chem-eng-developer.github.io/tr/tools/heat-exchanger/">
+<link rel="alternate" hreflang="fi" href="https://chem-eng-developer.github.io/fi/tools/heat-exchanger/">
+<link rel="alternate" hreflang="id" href="https://chem-eng-developer.github.io/id/tools/heat-exchanger/">
+<link rel="alternate" hreflang="ru" href="https://chem-eng-developer.github.io/ru/tools/heat-exchanger/">
+<link rel="alternate" hreflang="x-default" href="https://chem-eng-developer.github.io/tools/heat-exchanger/">
+<!-- /multilingual alternates -->
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,sans-serif;color:#183247;background:#f4f7fa}a{color:inherit}header{background:#10283e;color:white}nav,main,.hero,footer>div{max-width:1100px;margin:auto;padding:24px}nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}nav a{text-decoration:none}nav strong{font-size:24px}nav span{color:#5eead4} .hero{padding-top:65px;padding-bottom:75px}h1{font-size:clamp(36px,6vw,64px);line-height:1.08;max-width:800px;margin:16px 0} .hero p{color:#cbd5e1;max-width:650px;font-size:20px}.eyebrow{color:#5eead4;letter-spacing:2px;font-size:13px;font-weight:700}.btn{display:inline-block;background:#087f79;color:white;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:650}.hero .btn{background:#5eead4;color:#10283e}main{padding-top:38px;padding-bottom:50px}h2{font-size:26px;margin:36px 0 15px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.app{background:white;border:1px solid #dce5ec;border-radius:16px;padding:25px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 4px 18px #10283e08}.app-icon{display:block;width:96px;height:96px;object-fit:contain;border-radius:16px}.app h3{font-size:22px;line-height:1.3;margin:16px 0 0}.app p{color:#526678;flex:1}.about{margin-top:48px;border-top:1px solid #cbd5e1}footer{background:#10283e;color:#cbd5e1}a:focus-visible{outline:3px solid #e8a838;outline-offset:4px}@media(max-width:600px){.grid{grid-template-columns:1fr}.hero{padding-top:36px;padding-bottom:45px}}
+.web-btn{margin-top:10px;background:#10283e}</style><style>
+.seo-guide{margin:38px 0;padding-top:8px;max-width:100%;overflow-wrap:break-word}
+.seo-guide .guide-panel{background:white;border:1px solid #dce5ec;border-radius:12px;padding:24px;margin:18px 0;box-shadow:0 4px 18px #10283e08}
+.seo-guide h3{line-height:1.35;margin:0 0 10px;font-size:20px}
+.seo-guide p{margin:8px 0 14px;color:#40586b}
+.seo-guide .guide-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;padding:0;list-style:none}
+.seo-guide .guide-links a{display:block;background:white;border:1px solid #dce5ec;border-radius:8px;padding:12px;color:#075e59}
+@media(max-width:600px){.seo-guide .guide-panel{padding:16px}.seo-guide .guide-links{grid-template-columns:1fr}}
+</style><style id="multilingual-selector-css">
+.language-switch{position:relative;max-width:100%;margin-inline-start:auto}
+.language-switch summary{cursor:pointer;padding:9px 13px;border:1px solid #6f8998;border-radius:8px;font-size:15px;overflow-wrap:anywhere;list-style-position:inside}
+.language-switch summary span{color:#5eead4;font-weight:650}
+.language-switch summary:focus-visible{outline:3px solid #e8a838;outline-offset:3px}
+.language-menu{position:absolute;inset-inline-end:0;top:calc(100% + 6px);width:min(420px,calc(100vw - 48px));padding:10px;background:white;border:1px solid #dce5ec;border-radius:12px;box-shadow:0 12px 32px #10283e35;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;z-index:20;color:#183247}
+.language-menu a{padding:9px 8px;border-radius:6px;overflow-wrap:anywhere;font-size:14px}
+.language-menu a:hover,.language-menu a[aria-current="page"]{background:#e5f6f3;color:#075e59}
+.language-menu a[aria-current="page"]{font-weight:700}
+@media(max-width:600px){.language-switch{margin-inline-start:0;flex-basis:100%}.language-menu{position:static;width:100%;margin-top:6px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><style>
+body{overflow-wrap:break-word}
+.hero h1{font-size:clamp(34px,5.1vw,58px)}
+.local-name{font-weight:700;color:#5eead4}
+.local-card-title{font-size:18px;margin:12px 0 0;color:#526678}
+.local-panel{background:white;border:1px solid #dce5ec;border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 4px 18px #10283e08}
+.local-panel h2{margin-top:0}
+.local-panel ul{padding-inline-start:24px;margin-bottom:0}
+.local-panel li+li{margin-top:8px}
+.local-note{color:#526678;font-size:15px}
+.local-screenshot{margin:0;text-align:center}
+.local-screenshot img{display:block;width:min(100%,340px);height:auto;margin:auto;border:1px solid #dce5ec;border-radius:12px}
+.local-screenshot figcaption{margin-top:10px;color:#526678}
+.local-info{margin-top:12px;color:#075e59;font-weight:650}
+.local-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;padding:0;list-style:none}
+.local-links a{display:block;padding:12px;border:1px solid #dce5ec;background:white;color:#075e59;border-radius:8px}
+.local-hero-content{display:flex;align-items:flex-start;gap:22px}
+.local-hero-content .app-icon{margin-top:18px;flex-shrink:0}
+.local-cta{display:flex;flex-wrap:wrap;gap:12px}
+.local-cta .btn{margin:0}
+.local-cta .outline{background:transparent;color:white;border:1px solid #6f8998}
+@media(max-width:600px){.local-hero-content{display:block}.local-hero-content .app-icon{width:72px;height:72px;margin:0 0 20px}.local-panel{padding:16px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://chem-eng-developer.github.io/zh/tools/heat-exchanger/#webpage","url":"https://chem-eng-developer.github.io/zh/tools/heat-exchanger/","name":"换热器设计与热工计算 | ChemEng Suite","description":"用于管壳式和套管式换热器的热工设计与性能计算，分析热负荷、温差和面积等参数。","inLanguage":"zh-Hans","isPartOf":{"@type":"WebSite","name":"ChemEng Suite","url":"https://chem-eng-developer.github.io/"},"about":{"@id":"https://chem-eng-developer.github.io/zh/tools/heat-exchanger/#app"}},{"@type":"SoftwareApplication","@id":"https://chem-eng-developer.github.io/zh/tools/heat-exchanger/#app","name":"Heat Exchanger Design","description":"用于管壳式和套管式换热器的热工设计与性能计算，分析热负荷、温差和面积等参数。","url":"https://chem-eng-developer.github.io/zh/tools/heat-exchanger/","applicationCategory":"EducationalApplication","operatingSystem":"Web, Android","installUrl":"https://play.google.com/store/apps/details?id=fi.chemeng.heatex&hl=en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ChemEng Suite","item":"https://chem-eng-developer.github.io/zh/"},{"@type":"ListItem","position":2,"name":"换热器设计与热工计算","item":"https://chem-eng-developer.github.io/zh/tools/heat-exchanger/"}]}]}</script>
+</head><body><header><nav><a href="../../"><strong><span>◈</span> ChemEng Suite</strong></a><a href="../../#apps">全部应用</a><!-- multilingual selector --><details class="language-switch"><summary>语言: <span lang="zh-Hans">简体中文</span></summary><div class="language-menu"><a href="../../../tools/heat-exchanger/" lang="en" hreflang="en" dir="auto">English</a><a href="../../../de/tools/heat-exchanger/" lang="de" hreflang="de" dir="auto">Deutsch</a><a href="../../../fr/tools/heat-exchanger/" lang="fr" hreflang="fr" dir="auto">Français</a><a href="../../../es/tools/heat-exchanger/" lang="es" hreflang="es" dir="auto">Español</a><a href="../../../pt/tools/heat-exchanger/" lang="pt" hreflang="pt" dir="auto">Português</a><a href="../../../it/tools/heat-exchanger/" lang="it" hreflang="it" dir="auto">Italiano</a><a href="./" lang="zh-Hans" hreflang="zh-Hans" dir="auto" aria-current="page">简体中文</a><a href="../../../ja/tools/heat-exchanger/" lang="ja" hreflang="ja" dir="auto">日本語</a><a href="../../../ko/tools/heat-exchanger/" lang="ko" hreflang="ko" dir="auto">한국어</a><a href="../../../ar/tools/heat-exchanger/" lang="ar" hreflang="ar" dir="auto">العربية</a><a href="../../../fa/tools/heat-exchanger/" lang="fa" hreflang="fa" dir="auto">فارسی</a><a href="../../../tr/tools/heat-exchanger/" lang="tr" hreflang="tr" dir="auto">Türkçe</a><a href="../../../fi/tools/heat-exchanger/" lang="fi" hreflang="fi" dir="auto">Suomi</a><a href="../../../id/tools/heat-exchanger/" lang="id" hreflang="id" dir="auto">Bahasa Indonesia</a><a href="../../../ru/tools/heat-exchanger/" lang="ru" hreflang="ru" dir="auto">Русский</a></div></details><!-- /multilingual selector --></nav><div class="hero"><div class="local-hero-content"><img class="app-icon" src="https://play-lh.googleusercontent.com/MLU_tYXRriDm6zuhxgPqVJSa9Qmotz20S-XpmhOpL8vEAZNxOFjCWlU7BaZxOHLIlFVses3EQTEIaw5gLB2Mqg=w240-h480" alt="Heat Exchanger Design – 应用图标" width="96" height="96" decoding="async" referrerpolicy="no-referrer"><div><div class="local-name" lang="en" dir="auto">Heat Exchanger Design</div><h1>换热器设计与热工计算</h1><p>用于管壳式和套管式换热器的热工设计与性能计算，分析热负荷、温差和面积等参数。</p><div class="local-cta"><a class="btn" href="https://chemeng-suite.web.app/">打开网页应用</a><a class="btn outline" href="https://play.google.com/store/apps/details?id=fi.chemeng.heatex&amp;hl=en">在 Google Play 查看</a></div></div></div></div></header>
+<main><section class="local-panel"><h2>主要功能</h2><ul><li>管壳式换热器设计与性能评估</li><li>套管式换热器计算</li><li>热负荷与换热面积相关的设计分析</li></ul></section><section class="local-panel"><h2>适用领域</h2><p>面向机械工程、暖通空调、能源工程、制冷和过程工程人员，用于换热器选型研究与教学中的热平衡分析。</p><p>Engineering Toolkit 网页版免费，其余网页应用采用订阅制。</p><p class="local-note">应用界面可能为英语。不同平台和版本的功能可能有所不同。</p><a href="../../../tools/heat-exchanger/" hreflang="en">完整介绍（英语）</a></section>
+<section class="local-panel"><h2>应用界面</h2><figure class="local-screenshot"><a href="../../../assets/screenshots/heat-exchanger/shell-and-tube-heat-exchanger-design.webp" aria-label="查看大图"><img src="../../../assets/screenshots/heat-exchanger/shell-and-tube-heat-exchanger-design.webp" alt="换热器设计与热工计算 – 应用界面" width="1080" height="1920" loading="lazy" decoding="async"></a><figcaption>查看大图</figcaption></figure></section>
+<section><h2>其他应用</h2><ul class="local-links"><li><a href="../engineering-toolkit/">工程计算工具箱与科学计算器</a></li><li><a href="../curve-fitting/">曲线拟合与非线性回归软件</a></li><li><a href="../vapor-liquid-equilibrium/">气液平衡与闪蒸计算软件</a></li><li><a href="../vapor-pressure/">蒸气压与饱和性质计算器</a></li><li><a href="../heat-transfer/">传热与导热计算软件</a></li><li><a href="../chemical-reactor/">化学反应器设计与反应动力学模拟</a></li><li><a href="../distillation-column/">精馏塔设计与蒸馏过程模拟</a></li></ul></section></main><footer><div><a href="../../">返回应用列表</a> · <a href="../../../tools/heat-exchanger/" lang="en" hreflang="en">English</a></div></footer></body></html>

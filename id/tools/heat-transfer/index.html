@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id" dir="ltr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perhitungan perpindahan panas dan konduksi panas | ChemEng Suite</title>
+<meta name="description" content="Analisis konduksi panas tunak dan tak tunak dalam satu, dua dan tiga dimensi serta distribusi suhu.">
+<link rel="canonical" href="https://chem-eng-developer.github.io/id/tools/heat-transfer/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="ChemEng Suite">
+<meta property="og:title" content="Perhitungan perpindahan panas dan konduksi panas | ChemEng Suite"><meta property="og:description" content="Analisis konduksi panas tunak dan tak tunak dalam satu, dua dan tiga dimensi serta distribusi suhu."><meta property="og:url" content="https://chem-eng-developer.github.io/id/tools/heat-transfer/">
+<!-- multilingual alternates -->
+<link rel="alternate" hreflang="en" href="https://chem-eng-developer.github.io/tools/heat-transfer/">
+<link rel="alternate" hreflang="de" href="https://chem-eng-developer.github.io/de/tools/heat-transfer/">
+<link rel="alternate" hreflang="fr" href="https://chem-eng-developer.github.io/fr/tools/heat-transfer/">
+<link rel="alternate" hreflang="es" href="https://chem-eng-developer.github.io/es/tools/heat-transfer/">
+<link rel="alternate" hreflang="pt" href="https://chem-eng-developer.github.io/pt/tools/heat-transfer/">
+<link rel="alternate" hreflang="it" href="https://chem-eng-developer.github.io/it/tools/heat-transfer/">
+<link rel="alternate" hreflang="zh-Hans" href="https://chem-eng-developer.github.io/zh/tools/heat-transfer/">
+<link rel="alternate" hreflang="ja" href="https://chem-eng-developer.github.io/ja/tools/heat-transfer/">
+<link rel="alternate" hreflang="ko" href="https://chem-eng-developer.github.io/ko/tools/heat-transfer/">
+<link rel="alternate" hreflang="ar" href="https://chem-eng-developer.github.io/ar/tools/heat-transfer/">
+<link rel="alternate" hreflang="fa" href="https://chem-eng-developer.github.io/fa/tools/heat-transfer/">
+<link rel="alternate" hreflang="tr" href="https://chem-eng-developer.github.io/tr/tools/heat-transfer/">
+<link rel="alternate" hreflang="fi" href="https://chem-eng-developer.github.io/fi/tools/heat-transfer/">
+<link rel="alternate" hreflang="id" href="https://chem-eng-developer.github.io/id/tools/heat-transfer/">
+<link rel="alternate" hreflang="ru" href="https://chem-eng-developer.github.io/ru/tools/heat-transfer/">
+<link rel="alternate" hreflang="x-default" href="https://chem-eng-developer.github.io/tools/heat-transfer/">
+<!-- /multilingual alternates -->
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.65 system-ui,sans-serif;color:#183247;background:#f4f7fa}a{color:inherit}header{background:#10283e;color:white}nav,main,.hero,footer>div{max-width:1100px;margin:auto;padding:24px}nav{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}nav a{text-decoration:none}nav strong{font-size:24px}nav span{color:#5eead4} .hero{padding-top:65px;padding-bottom:75px}h1{font-size:clamp(36px,6vw,64px);line-height:1.08;max-width:800px;margin:16px 0} .hero p{color:#cbd5e1;max-width:650px;font-size:20px}.eyebrow{color:#5eead4;letter-spacing:2px;font-size:13px;font-weight:700}.btn{display:inline-block;background:#087f79;color:white;text-decoration:none;padding:12px 20px;border-radius:8px;font-weight:650}.hero .btn{background:#5eead4;color:#10283e}main{padding-top:38px;padding-bottom:50px}h2{font-size:26px;margin:36px 0 15px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.app{background:white;border:1px solid #dce5ec;border-radius:16px;padding:25px;display:flex;flex-direction:column;align-items:flex-start;box-shadow:0 4px 18px #10283e08}.app-icon{display:block;width:96px;height:96px;object-fit:contain;border-radius:16px}.app h3{font-size:22px;line-height:1.3;margin:16px 0 0}.app p{color:#526678;flex:1}.about{margin-top:48px;border-top:1px solid #cbd5e1}footer{background:#10283e;color:#cbd5e1}a:focus-visible{outline:3px solid #e8a838;outline-offset:4px}@media(max-width:600px){.grid{grid-template-columns:1fr}.hero{padding-top:36px;padding-bottom:45px}}
+.web-btn{margin-top:10px;background:#10283e}</style><style>
+.seo-guide{margin:38px 0;padding-top:8px;max-width:100%;overflow-wrap:break-word}
+.seo-guide .guide-panel{background:white;border:1px solid #dce5ec;border-radius:12px;padding:24px;margin:18px 0;box-shadow:0 4px 18px #10283e08}
+.seo-guide h3{line-height:1.35;margin:0 0 10px;font-size:20px}
+.seo-guide p{margin:8px 0 14px;color:#40586b}
+.seo-guide .guide-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;padding:0;list-style:none}
+.seo-guide .guide-links a{display:block;background:white;border:1px solid #dce5ec;border-radius:8px;padding:12px;color:#075e59}
+@media(max-width:600px){.seo-guide .guide-panel{padding:16px}.seo-guide .guide-links{grid-template-columns:1fr}}
+</style><style id="multilingual-selector-css">
+.language-switch{position:relative;max-width:100%;margin-inline-start:auto}
+.language-switch summary{cursor:pointer;padding:9px 13px;border:1px solid #6f8998;border-radius:8px;font-size:15px;overflow-wrap:anywhere;list-style-position:inside}
+.language-switch summary span{color:#5eead4;font-weight:650}
+.language-switch summary:focus-visible{outline:3px solid #e8a838;outline-offset:3px}
+.language-menu{position:absolute;inset-inline-end:0;top:calc(100% + 6px);width:min(420px,calc(100vw - 48px));padding:10px;background:white;border:1px solid #dce5ec;border-radius:12px;box-shadow:0 12px 32px #10283e35;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;z-index:20;color:#183247}
+.language-menu a{padding:9px 8px;border-radius:6px;overflow-wrap:anywhere;font-size:14px}
+.language-menu a:hover,.language-menu a[aria-current="page"]{background:#e5f6f3;color:#075e59}
+.language-menu a[aria-current="page"]{font-weight:700}
+@media(max-width:600px){.language-switch{margin-inline-start:0;flex-basis:100%}.language-menu{position:static;width:100%;margin-top:6px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style><style>
+body{overflow-wrap:break-word}
+.hero h1{font-size:clamp(34px,5.1vw,58px)}
+.local-name{font-weight:700;color:#5eead4}
+.local-card-title{font-size:18px;margin:12px 0 0;color:#526678}
+.local-panel{background:white;border:1px solid #dce5ec;border-radius:16px;padding:24px;margin:20px 0;box-shadow:0 4px 18px #10283e08}
+.local-panel h2{margin-top:0}
+.local-panel ul{padding-inline-start:24px;margin-bottom:0}
+.local-panel li+li{margin-top:8px}
+.local-note{color:#526678;font-size:15px}
+.local-screenshot{margin:0;text-align:center}
+.local-screenshot img{display:block;width:min(100%,340px);height:auto;margin:auto;border:1px solid #dce5ec;border-radius:12px}
+.local-screenshot figcaption{margin-top:10px;color:#526678}
+.local-info{margin-top:12px;color:#075e59;font-weight:650}
+.local-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;padding:0;list-style:none}
+.local-links a{display:block;padding:12px;border:1px solid #dce5ec;background:white;color:#075e59;border-radius:8px}
+.local-hero-content{display:flex;align-items:flex-start;gap:22px}
+.local-hero-content .app-icon{margin-top:18px;flex-shrink:0}
+.local-cta{display:flex;flex-wrap:wrap;gap:12px}
+.local-cta .btn{margin:0}
+.local-cta .outline{background:transparent;color:white;border:1px solid #6f8998}
+@media(max-width:600px){.local-hero-content{display:block}.local-hero-content .app-icon{width:72px;height:72px;margin:0 0 20px}.local-panel{padding:16px}}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://chem-eng-developer.github.io/id/tools/heat-transfer/#webpage","url":"https://chem-eng-developer.github.io/id/tools/heat-transfer/","name":"Perhitungan perpindahan panas dan konduksi panas | ChemEng Suite","description":"Analisis konduksi panas tunak dan tak tunak dalam satu, dua dan tiga dimensi serta distribusi suhu.","inLanguage":"id","isPartOf":{"@type":"WebSite","name":"ChemEng Suite","url":"https://chem-eng-developer.github.io/"},"about":{"@id":"https://chem-eng-developer.github.io/id/tools/heat-transfer/#app"}},{"@type":"SoftwareApplication","@id":"https://chem-eng-developer.github.io/id/tools/heat-transfer/#app","name":"Heat Transfer","description":"Analisis konduksi panas tunak dan tak tunak dalam satu, dua dan tiga dimensi serta distribusi suhu.","url":"https://chem-eng-developer.github.io/id/tools/heat-transfer/","applicationCategory":"EducationalApplication","operatingSystem":"Web, Android","installUrl":"https://play.google.com/store/apps/details?id=com.chemeng.heat_transfer&hl=en"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ChemEng Suite","item":"https://chem-eng-developer.github.io/id/"},{"@type":"ListItem","position":2,"name":"Perhitungan perpindahan panas dan konduksi panas","item":"https://chem-eng-developer.github.io/id/tools/heat-transfer/"}]}]}</script>
+</head><body><header><nav><a href="../../"><strong><span>◈</span> ChemEng Suite</strong></a><a href="../../#apps">Semua aplikasi</a><!-- multilingual selector --><details class="language-switch"><summary>Bahasa: <span lang="id">Bahasa Indonesia</span></summary><div class="language-menu"><a href="../../../tools/heat-transfer/" lang="en" hreflang="en" dir="auto">English</a><a href="../../../de/tools/heat-transfer/" lang="de" hreflang="de" dir="auto">Deutsch</a><a href="../../../fr/tools/heat-transfer/" lang="fr" hreflang="fr" dir="auto">Français</a><a href="../../../es/tools/heat-transfer/" lang="es" hreflang="es" dir="auto">Español</a><a href="../../../pt/tools/heat-transfer/" lang="pt" hreflang="pt" dir="auto">Português</a><a href="../../../it/tools/heat-transfer/" lang="it" hreflang="it" dir="auto">Italiano</a><a href="../../../zh/tools/heat-transfer/" lang="zh-Hans" hreflang="zh-Hans" dir="auto">简体中文</a><a href="../../../ja/tools/heat-transfer/" lang="ja" hreflang="ja" dir="auto">日本語</a><a href="../../../ko/tools/heat-transfer/" lang="ko" hreflang="ko" dir="auto">한국어</a><a href="../../../ar/tools/heat-transfer/" lang="ar" hreflang="ar" dir="auto">العربية</a><a href="../../../fa/tools/heat-transfer/" lang="fa" hreflang="fa" dir="auto">فارسی</a><a href="../../../tr/tools/heat-transfer/" lang="tr" hreflang="tr" dir="auto">Türkçe</a><a href="../../../fi/tools/heat-transfer/" lang="fi" hreflang="fi" dir="auto">Suomi</a><a href="./" lang="id" hreflang="id" dir="auto" aria-current="page">Bahasa Indonesia</a><a href="../../../ru/tools/heat-transfer/" lang="ru" hreflang="ru" dir="auto">Русский</a></div></details><!-- /multilingual selector --></nav><div class="hero"><div class="local-hero-content"><img class="app-icon" src="https://play-lh.googleusercontent.com/Wt01m20_xQ1tZXu6kbY5M6TfA2ONrgpg8UZN_L0wi2W77BS49B3NWAFUBDtfafxURN69-Nj5HDadykeYwTOEmYw=w240-h480" alt="Heat Transfer – Ikon aplikasi" width="96" height="96" decoding="async" referrerpolicy="no-referrer"><div><div class="local-name" lang="en" dir="auto">Heat Transfer</div><h1>Perhitungan perpindahan panas dan konduksi panas</h1><p>Analisis konduksi panas tunak dan tak tunak dalam satu, dua dan tiga dimensi serta distribusi suhu.</p><div class="local-cta"><a class="btn" href="https://chemeng-suite.web.app/">Buka aplikasi web</a><a class="btn outline" href="https://play.google.com/store/apps/details?id=com.chemeng.heat_transfer&amp;hl=en">Lihat di Google Play</a></div></div></div></div></header>
+<main><section class="local-panel"><h2>Fungsi utama</h2><ul><li>Model analitik konduksi panas dan profil suhu</li><li>Kondisi batas suhu, fluks panas dan konveksi</li><li>Analisis perpindahan panas pada sirip</li></ul></section><section class="local-panel"><h2>Bidang penggunaan</h2><p>Untuk mahasiswa dan peneliti teknik mesin, teknik termal, material dan teknik kimia dalam kajian konduksi dan distribusi suhu.</p><p>Versi web Engineering Toolkit gratis. Aplikasi web lainnya tersedia dengan langganan.</p><p class="local-note">Antarmuka aplikasi mungkin berbahasa Inggris. Fitur dapat berbeda menurut platform dan versi.</p><a href="../../../tools/heat-transfer/" hreflang="en">Deskripsi lengkap (bahasa Inggris)</a></section>
+<section class="local-panel"><h2>Tampilan aplikasi</h2><figure class="local-screenshot"><a href="../../../assets/screenshots/heat-transfer/two-dimensional-plate-conduction.webp" aria-label="Perbesar gambar"><img src="../../../assets/screenshots/heat-transfer/two-dimensional-plate-conduction.webp" alt="Perhitungan perpindahan panas dan konduksi panas – Tampilan aplikasi" width="1080" height="1920" loading="lazy" decoding="async"></a><figcaption>Perbesar gambar</figcaption></figure></section>
+<section><h2>Aplikasi lainnya</h2><ul class="local-links"><li><a href="../engineering-toolkit/">Kalkulator teknik dan perangkat ilmiah</a></li><li><a href="../curve-fitting/">Curve fitting dan analisis regresi nonlinear</a></li><li><a href="../vapor-liquid-equilibrium/">Kesetimbangan uap-cair dan perhitungan flash</a></li><li><a href="../vapor-pressure/">Kalkulator tekanan uap dan sifat jenuh</a></li><li><a href="../heat-exchanger/">Desain penukar panas dan perhitungan kinerja</a></li><li><a href="../chemical-reactor/">Desain reaktor kimia dan simulasi reaksi</a></li><li><a href="../distillation-column/">Desain kolom distilasi dan simulasi pemisahan</a></li></ul></section></main><footer><div><a href="../../">Kembali ke daftar aplikasi</a> · <a href="../../../tools/heat-transfer/" lang="en" hreflang="en">English</a></div></footer></body></html>
